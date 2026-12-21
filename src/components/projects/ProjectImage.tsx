@@ -4,14 +4,15 @@ import type { ProjectFigure } from './ProjectImageViewer';
 
 interface ProjectImageProps {
   figure: ProjectFigure;
+  heading: 'h2' | 'h3';
   onOpen: (figure: ProjectFigure) => void;
 }
 
-const ProjectImage = ({ figure, onOpen }: ProjectImageProps) => (
+const ProjectImage = ({ figure, heading, onOpen }: ProjectImageProps) => (
   <Box component="figure" sx={{ m: 0, mb: 4 }}>
     <Box component="figcaption" sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline',
       justifyContent: 'space-between', gap: 1, mb: 1.5 }}>
-      <Typography component="h3" sx={{ color: '#163550', fontWeight: 700 }}>{figure.title}</Typography>
+      <Typography component={heading} sx={{ color: '#163550', fontWeight: 700 }}>{figure.title}</Typography>
       <Typography variant="caption" sx={{ color: '#536b81' }}>クリック・タップで拡大</Typography>
     </Box>
     <ButtonBase onClick={() => onOpen(figure)} aria-label={`${figure.title}を拡大表示`}

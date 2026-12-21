@@ -1,10 +1,9 @@
-import React from 'react';
-import { Container, Typography, Box } from '@mui/material';
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
-import ReactMarkdown from 'react-markdown';
 import type { Metadata } from 'next';
+import ProjectDetailClient from '@/components/projects/ProjectDetailClient';
+import type { ProjectDetail } from '@/components/projects/ProjectDetailContent';
 
 const projectsDirectory = path.join(process.cwd(), '_contents/projects');
 
@@ -23,12 +22,7 @@ async function getProjectData(id: string) {
   return {
     id,
     content: matterResult.content,
-    ...(matterResult.data as {
-      title: string;
-      date: string;
-      image?: string;
-      description?: string;
-    }),
+    ...(matterResult.data as Omit<ProjectDetail, 'id' | 'content'>),
   };
 }
 
@@ -57,20 +51,7 @@ export const generateMetadata = async ({
 const ProjectPage = async ({ params }: { params: { id: string } }) => {
   const projectData = await getProjectData(params.id);
 
-  return (
-    <Container sx={{ py: 4 }}>
-      <Box sx={{ my: 4 }}>
-        <Typography variant="h3" component="h1" gutterBottom>
-          {projectData.title}
-        </Typography>
-        <Typography variant="subtitle1" color="text.secondary" gutterBottom>
-          {projectData.date}
-        </Typography>
-        <hr />
-        <ReactMarkdown>{projectData.content}</ReactMarkdown>
-      </Box>
-    </Container>
-  );
+  return <ProjectDetailClient project={projectData} />;
 };
 
 export default ProjectPage;
