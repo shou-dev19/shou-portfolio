@@ -1,50 +1,12 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
 import fs from 'fs';
-import path from 'path';
-import matter from 'gray-matter';
-import ProjectListClient from '../ProjectListClient'; // 新しいクライアントコンポーネント
+import { getProject, projectsDirectory } from '@/lib/projects';
+import ProjectListClient from '../ProjectListClient';
 
-// データ型を定義
-interface ProjectData {
-  id: string;
-  title: string;
-  date: string;
-  image: string;
-  description: string;
-  content: string;
-  github?: string;
-  demo?: string;
-  architectureImage?: string;
-  deployFlowImage?: string;
-}
-
-const projectsDirectory = path.join(process.cwd(), '_contents/projects');
-
-// プロジェクトデータを取得する関数
-function getSortedProjectsData(): ProjectData[] {
+const getSortedProjectsData = () => {
   const fileNames = fs.readdirSync(projectsDirectory);
-  const allProjectsData = fileNames.map((fileName) => {
-    const id = fileName.replace(/\.md$/, '');
-    const fullPath = path.join(projectsDirectory, fileName);
-    const fileContents = fs.readFileSync(fullPath, 'utf8');
-    const matterResult = matter(fileContents);
-
-    return {
-      id,
-      content: matterResult.content,
-      ...(matterResult.data as { 
-        title: string; 
-        date: string; 
-        image: string; 
-        description: string; 
-        github?: string; 
-        demo?: string; 
-        architectureImage?: string;
-        deployFlowImage?: string;
-      }),
-    };
-  });
+  const allProjectsData = fileNames.map((fileName) => getProject(fileName.replace(/\.md$/, '')));
 
   return allProjectsData.sort((a, b) => {
     if (a.date < b.date) {
@@ -53,7 +15,7 @@ function getSortedProjectsData(): ProjectData[] {
       return -1;
     }
   });
-}
+};
 
 const ProjectsSection = () => {
   const allProjectsData = getSortedProjectsData();

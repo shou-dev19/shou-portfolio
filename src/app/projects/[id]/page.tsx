@@ -1,11 +1,7 @@
 import fs from 'fs';
-import path from 'path';
-import matter from 'gray-matter';
 import type { Metadata } from 'next';
 import ProjectDetailClient from '@/components/projects/ProjectDetailClient';
-import type { ProjectDetail } from '@/components/projects/ProjectDetailContent';
-
-const projectsDirectory = path.join(process.cwd(), '_contents/projects');
+import { getProject, projectsDirectory } from '@/lib/projects';
 
 export async function generateStaticParams() {
   const fileNames = fs.readdirSync(projectsDirectory);
@@ -14,24 +10,12 @@ export async function generateStaticParams() {
   }));
 }
 
-async function getProjectData(id: string) {
-  const fullPath = path.join(projectsDirectory, `${id}.md`);
-  const fileContents = fs.readFileSync(fullPath, 'utf8');
-  const matterResult = matter(fileContents);
-
-  return {
-    id,
-    content: matterResult.content,
-    ...(matterResult.data as Omit<ProjectDetail, 'id' | 'content'>),
-  };
-}
-
 export const generateMetadata = async ({
   params,
 }: {
   params: { id: string };
 }): Promise<Metadata> => {
-  const projectData = await getProjectData(params.id);
+  const projectData = getProject(params.id);
   const title = `${projectData.title} | UDKアセットデザイン`;
   const description =
     projectData.description ?? `${projectData.title}のプロジェクト詳細です。`;
@@ -48,8 +32,8 @@ export const generateMetadata = async ({
   };
 };
 
-const ProjectPage = async ({ params }: { params: { id: string } }) => {
-  const projectData = await getProjectData(params.id);
+const ProjectPage = ({ params }: { params: { id: string } }) => {
+  const projectData = getProject(params.id);
 
   return <ProjectDetailClient project={projectData} />;
 };

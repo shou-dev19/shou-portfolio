@@ -4,28 +4,16 @@ import React, { useState } from 'react';
 import { Card, CardActionArea, CardContent, CardMedia, Grid, Typography } from '@mui/material';
 import ProjectModal from './ProjectModal';
 
-// データ型を定義
-interface ProjectData {
-  id: string;
-  title: string;
-  date: string;
-  image: string;
-  description: string;
-  content: string;
-  github?: string;
-  demo?: string;
-  architectureImage?: string;
-  deployFlowImage?: string;
-}
+import type { ProjectDetail } from './projects/ProjectDetailContent';
 
 interface ProjectListClientProps {
-  projects: ProjectData[];
+  projects: ProjectDetail[];
 }
 
 const ProjectListClient: React.FC<ProjectListClientProps> = ({ projects }) => {
-  const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectDetail | null>(null);
 
-  const handleOpenModal = (project: ProjectData) => {
+  const handleOpenModal = (project: ProjectDetail) => {
     setSelectedProject(project);
   };
 

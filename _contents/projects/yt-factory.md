@@ -1,9 +1,10 @@
 ---
+# {{ytFactory.*}} はビルド時に _contents/yt-factory/summary.json から展開。title・description・本文の数値は手動で確認・編集する。
 title: "yt-factory — AIに任せられる仕組みで、ひとりで動画100本を公開"
 date: "2026-12-21"
 image: "/portfolio/yt-factory/yt_factory_image.png"
 description: "企画から公開、記事化までを101の工程に分け、AI・スクリプト・人の担当を決めたYouTube動画の制作基盤。要所に人の承認を置き、長尺50本・ショート50本をひとりで公開しています。"
-architectureImage: "/portfolio/yt-factory/yt_factory_arch.png"
+flowImage: "/portfolio/yt-factory/yt_factory_arch.png"
 ---
 
 ## 概要
@@ -16,16 +17,9 @@ AIに作業を任せると、間違いが混ざることも、意図とずれる
 
 ### 数字で見るyt-factory
 
-| 項目 | 規模 |
-|---|---|
-| 公開動画 | 100本（長尺50本・ショート50本） |
-| 定義済みの工程 | 101工程・8種類のワークフロー |
-| 工程の担当 | AI 46・スクリプト 35・人 20 |
-| 必須の承認 | 16か所 |
-| テスト | 約1,950件（212ファイル、コード上の定義数） |
-| コミット | 4,554件（うちAIとの共同作業の記録が約1,400件） |
+{{ytFactory.metricsTable}}
 
-※2026年12月21日時点。yt-factoryのリポジトリから集計。
+※{{ytFactory.asOf}}時点。yt-factoryのリポジトリから集計。
 
 ## 動画ができるまで
 
@@ -45,6 +39,8 @@ AIに作業を任せると、間違いが混ざることも、意図とずれる
 | 10. 公開（人） | 仕上がりを確認して公開する |
 | 11. 記事化（AI） | ブログとnoteの記事に展開する |
 | 12. 振り返り（AI・人） | 人の手直しを分析し、仕組みの改修案にする |
+
+{{ytFactory.videoLongFlow}}
 
 ## アピールポイント
 
