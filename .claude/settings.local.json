@@ -14,9 +14,5 @@
       "Bash(python3 -c ' *)"
     ],
     "deny": []
-  },
-  "enableAllProjectMcpServers": true,
-  "enabledMcpjsonServers": [
-    "github-mcp-server"
-  ]
+  }
 }
