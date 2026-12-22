@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Box, Button, Typography } from '@mui/material';
 import { GitHub, Launch } from '@mui/icons-material';
+import MermaidFigure from './MermaidFigure';
 import ProjectImage from './ProjectImage';
 import ProjectImageViewer, { type ProjectFigure } from './ProjectImageViewer';
 import ProjectMarkdown from './ProjectMarkdown';
@@ -14,7 +15,9 @@ export interface ProjectDetail {
   github?: string;
   demo?: string;
   image?: string;
+  flowImage?: string;
   architectureImage?: string;
+  architectureMermaid?: string;
   deployFlowImage?: string;
 }
 
@@ -55,8 +58,8 @@ export const ProjectDetailBody = ({ project, inDialog = false }: ProjectDetailHe
   const [selectedFigure, setSelectedFigure] = useState<ProjectFigure | null>(null);
   const heading = inDialog ? 'h3' : 'h2';
   const diagrams = [
+    { src: project.flowImage, title: '制作の流れ' },
     { src: project.architectureImage, title: 'システムアーキテクチャ' },
-    { src: project.deployFlowImage, title: 'CI/CDワークフロー' },
   ];
 
   return (
@@ -65,8 +68,15 @@ export const ProjectDetailBody = ({ project, inDialog = false }: ProjectDetailHe
         {diagrams.map(({ src, title }) => src && (
           <ProjectImage key={title} figure={{ src, title }} heading={heading} onOpen={setSelectedFigure} />
         ))}
+        {project.architectureMermaid && (
+          <MermaidFigure chart={project.architectureMermaid} title="システム構成" heading={heading} onOpen={setSelectedFigure} />
+        )}
+        {project.deployFlowImage && (
+          <ProjectImage figure={{ src: project.deployFlowImage, title: 'CI/CDワークフロー' }}
+            heading={heading} onOpen={setSelectedFigure} />
+        )}
         <Box sx={{ maxWidth: '48rem', mx: 'auto', my: { xs: 3, sm: 5 } }}>
-          <ProjectMarkdown content={project.content} />
+          <ProjectMarkdown content={project.content} onOpen={setSelectedFigure} />
         </Box>
         {project.image && (
           <ProjectImage figure={{ src: project.image, title: 'プロジェクトイメージ' }}
