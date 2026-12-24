@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "meta": {
     "sourceRepository": "yt-factory",
-    "sourceCommit": "c810e0846",
-    "videosFetchedAt": "2026-12-21T22:09:48.974Z"
+    "sourceCommit": "9e7848397",
+    "videosFetchedAt": "2026-12-23T22:08:43.867Z"
   },
   "metrics": [
     {
@@ -22,9 +22,9 @@
     {
       "id": "workflowSteps",
       "label": "定義済みの工程",
-      "value": 101,
+      "value": 97,
       "unit": "工程",
-      "display": "101工程・8種類のワークフロー",
+      "display": "97工程・8種類のワークフロー",
       "breakdown": {
         "workflows": 8
       },
@@ -34,11 +34,11 @@
     {
       "id": "stepActors",
       "label": "工程の担当",
-      "value": 101,
+      "value": 97,
       "unit": "工程",
-      "display": "AI 46・スクリプト 35・人 20",
+      "display": "AI 42・スクリプト 35・人 20",
       "breakdown": {
-        "ai": 46,
+        "ai": 42,
         "script": 35,
         "human": 20
       },
@@ -74,11 +74,11 @@
     {
       "id": "aiRoles",
       "label": "AIの役割定義",
-      "value": 36,
+      "value": 34,
       "unit": "件",
-      "display": "スキル 32・サブエージェント 4",
+      "display": "スキル 30・サブエージェント 4",
       "breakdown": {
-        "skills": 32,
+        "skills": 30,
         "subagents": 4
       },
       "source": ".agents/skills",
@@ -192,33 +192,31 @@
       "id": "video-long",
       "title": "長尺動画",
       "file": "workflows/video-long.yaml",
-      "steps": 32,
+      "steps": 30,
       "actors": {
-        "ai": 16,
+        "ai": 14,
         "script": 10,
         "human": 6
       },
       "requiredApprovals": 4,
       "sessions": {
-        "claude-code": 13,
-        "none": 3,
-        "antigravity": 16
+        "claude-code": 27,
+        "none": 3
       }
     },
     {
       "id": "video-short",
       "title": "ショート動画",
       "file": "workflows/video-short.yaml",
-      "steps": 21,
+      "steps": 19,
       "actors": {
-        "ai": 9,
+        "ai": 7,
         "script": 9,
         "human": 3
       },
       "requiredApprovals": 2,
       "sessions": {
-        "claude-code": 6,
-        "antigravity": 14,
+        "claude-code": 18,
         "none": 1
       }
     }
@@ -235,15 +233,15 @@
   "diagrams": {
     "architecture": {
       "source": "docs/portfolio/architecture.mmd",
-      "mermaid": "flowchart LR\n  op([\"運営者<br/>下書き・承認・手直し\"])\n  subgraph ai[\"AI（工程定義の担当）\"]\n    cc[\"Claude Code<br/>台本・文章を書く\"]\n    agy[\"agy（ヘッドレス）<br/>文章のチェック\"]\n    ag[\"Antigravity<br/>音声・紙面・描画の工程\"]\n    codex[\"Codex<br/>コードの実装\"]\n  end\n  subgraph store[\"正本とデータ\"]\n    master[(\"master/<br/>料金・評価・画像アセット\")]\n    content[(\"content/episodes/<br/>1企画1フォルダ\")]\n    data[(\"data/<br/>公開動画一覧・速度・コメント\")]\n  end\n  subgraph pkg[\"packages/\"]\n    simpm[\"sim-plan-manager<br/>料金CSV→JSON\"]\n    fms[\"find-my-sim<br/>格安SIM診断\"]\n    scen[\"scenario-gen<br/>台本・記事の検品と変換\"]\n    slide[\"slide-gen<br/>ショートのスライド\"]\n    thumb[\"thumbnail-gen<br/>サムネイル生成\"]\n    studio[\"video-studio<br/>音声と動画の描画\"]\n    cp[\"control-panel<br/>進み具合と承認の画面\"]\n  end\n  pub[\"scripts/<br/>アップロード・投稿・取得\"]\n  ext[\"YouTube / WordPress / X\"]\n\n  op --> content\n  cc --> content\n  agy -.-> cc\n  ag --> studio\n  codex -.-> pkg\n  master --> simpm --> fms\n  master --> studio\n  content --> scen\n  slide --> content\n  thumb --> content\n  content <--> studio\n  content --> pub --> ext\n  pub --> data\n  data --> cp\n  content --> cp\n"
+      "mermaid": "flowchart LR\n  op([\"運営者<br/>下書き・承認・手直し・公開\"])\n  subgraph ai[\"AI（workflows の worker）\"]\n    cc[\"Claude Code<br/>指示・進行・検品\"]\n    agy[\"agy（ヘッドレス）<br/>執筆・選定・視聴\"]\n    codex[\"Codex<br/>コード・画像・スライド\"]\n  end\n  subgraph store[\"正本とデータ\"]\n    master[(\"master/<br/>料金・評価・画像アセット\")]\n    content[(\"content/episodes/<br/>1企画1フォルダ\")]\n    data[(\"data/<br/>公開動画一覧・速度・コメント\")]\n  end\n  subgraph pkg[\"packages/\"]\n    simpm[\"sim-plan-manager<br/>料金CSV→JSON\"]\n    fms[\"find-my-sim<br/>格安SIM診断\"]\n    scen[\"scenario-gen<br/>台本・記事の検品と変換\"]\n    slide[\"slide-gen<br/>ショートのスライド\"]\n    thumb[\"thumbnail-gen<br/>サムネイル生成\"]\n    studio[\"video-studio<br/>音声と動画の描画\"]\n    cp[\"control-panel<br/>進み具合と承認の画面\"]\n  end\n  pub[\"scripts/<br/>アップロード・投稿・取得\"]\n  ext[\"YouTube / WordPress / X\"]\n\n  op <--> cc\n  op --> content\n  cc --> content\n  cc --> scen\n  cc --> studio\n  cc -.-> agy --> content\n  cc -.-> codex\n  codex --> slide\n  codex --> thumb\n  master --> simpm --> fms\n  master --> studio\n  content --> scen\n  slide --> content\n  thumb --> content\n  content <--> studio\n  content --> pub --> ext\n  pub --> data\n  data --> cp\n  content --> cp\n"
     },
     "videoLongFlow": {
       "source": "workflows/video-long.yaml",
-      "mermaid": "flowchart TD\n  subgraph g_claude_code[\"Claude Code\"]\n    s_promise{{\"約束シートの確定<br/>（人が承認）\"}}\n    s_scenario_draft[\"長尺台本の初稿\"]\n    s_scenario_polish[\"台本の言い回しチェック（Gemini）\"]\n    s_scenario_format[\"台本の句読点整形\"]\n    s_scenario_check[\"台本・約束回収の検品\"]\n    s_sim_recommendation_check[\"SIM推奨ロジックの検品\"]\n    s_content[\"タイトル・概要欄・固定コメント・サムネ文言\"]\n    s_content_polish[\"タイトル・概要欄などのチェック（Gemini）\"]\n    s_affiliate_check[\"アフィリエイト規約の検品\"]\n    s_scenario_final{{\"台本と周辺成果物の確定<br/>（人が承認）\"}}\n    s_thumbnail_images[\"サムネイル候補画像の生成\"]\n    s_thumbnail_select{{\"サムネイルの選定<br/>（人が承認）\"}}\n    s_edit_review[\"手直しの分析と改修案の提示\"]\n  end\n  subgraph g_none[\"人の作業\"]\n    s_scenario_memo[/\"伝えたいことの下書き（運営者）\"/]\n    s_publish[/\"公開設定\"/]\n    s_thumbnail_test[/\"サムネイルテストの記録\"/]\n  end\n  subgraph g_antigravity[\"Antigravity\"]\n    s_dialogue[\"セリフ抽出・改行修正・検証\"]\n    s_visual_config[\"日付・サムネ・テーマ設定\"]\n    s_visual_build[\"図鑑紙面と強調下書きの生成\"]\n    s_visual_cue_review[\"強調の見直しと紙面の再生成\"]\n    s_visual_prepare[\"静止画書き出し・レイアウト検査\"]\n    s_visual_review[\"紙面の目視確認\"]\n    s_visual_match[\"静止画とセリフの突き合わせ\"]\n    s_audio[\"音声・尺・シナリオの生成\"]\n    s_sfx[\"効果音の意味的選定\"]\n    s_paperclip[\"紙芝居クリップの場面データ作成\"]\n    s_scenario_adjust[\"シナリオ詳細調整・検証\"]\n    s_bgm[\"章別BGMのムード選定と割当\"]\n    s_highlight[\"冒頭ハイライトの選定\"]\n    s_pre_render_edit{{\"レンダー前の手修正確認<br/>（人が承認）\"}}\n    s_render[\"必須ゲート・レンダリング・回収\"]\n    s_upload[\"限定公開アップロード・後続設定\"]\n  end\n  s_promise -.-> s_scenario_memo\n  s_promise --> s_scenario_draft\n  s_scenario_memo -.-> s_scenario_draft\n  s_scenario_draft -.-> s_scenario_polish\n  s_scenario_polish -.-> s_scenario_format\n  s_scenario_format --> s_scenario_check\n  s_scenario_check -.-> s_sim_recommendation_check\n  s_sim_recommendation_check -.-> s_content\n  s_content -.-> s_content_polish\n  s_content_polish -.-> s_affiliate_check\n  s_affiliate_check --> s_scenario_final\n  s_scenario_final --> s_thumbnail_images\n  s_thumbnail_images --> s_thumbnail_select\n  s_thumbnail_select --> s_dialogue\n  s_dialogue --> s_visual_config\n  s_visual_config --> s_visual_build\n  s_visual_build --> s_visual_cue_review\n  s_visual_cue_review --> s_visual_prepare\n  s_visual_prepare --> s_visual_review\n  s_visual_review --> s_visual_match\n  s_visual_match --> s_audio\n  s_audio --> s_sfx\n  s_sfx -.-> s_paperclip\n  s_paperclip -.-> s_scenario_adjust\n  s_scenario_adjust --> s_bgm\n  s_bgm --> s_highlight\n  s_highlight --> s_pre_render_edit\n  s_pre_render_edit --> s_render\n  s_render --> s_upload\n  s_upload -.-> s_edit_review\n  s_upload --> s_publish\n  s_publish -.-> s_thumbnail_test"
+      "mermaid": "flowchart TD\n  subgraph g_claude_code[\"Claude Code\"]\n    s_promise{{\"約束シートの確定<br/>（人が承認）\"}}\n    s_scenario_draft[\"長尺台本の初稿\"]\n    s_scenario_format[\"台本の句読点整形\"]\n    s_scenario_check[\"台本・約束回収の検品\"]\n    s_sim_recommendation_check[\"SIM推奨ロジックの検品\"]\n    s_content[\"タイトル・概要欄・固定コメント・サムネ文言\"]\n    s_affiliate_check[\"アフィリエイト規約の検品\"]\n    s_scenario_final{{\"台本と周辺成果物の確定<br/>（人が承認）\"}}\n    s_thumbnail_images[\"サムネイル候補画像の生成\"]\n    s_thumbnail_select{{\"サムネイルの選定<br/>（人が承認）\"}}\n    s_dialogue[\"セリフ抽出・改行修正・検証\"]\n    s_visual_config[\"日付・サムネ・テーマ設定\"]\n    s_visual_build[\"図鑑紙面と強調下書きの生成\"]\n    s_visual_cue_review[\"強調の見直しと紙面の再生成\"]\n    s_visual_prepare[\"静止画書き出し・レイアウト検査\"]\n    s_visual_review[\"紙面の目視確認\"]\n    s_visual_match[\"静止画とセリフの突き合わせ\"]\n    s_audio[\"音声・尺・シナリオの生成\"]\n    s_sfx[\"効果音の意味的選定\"]\n    s_paperclip[\"紙芝居クリップの場面データ作成\"]\n    s_scenario_adjust[\"シナリオ詳細調整・検証\"]\n    s_bgm[\"章別BGMのムード選定と割当\"]\n    s_highlight[\"冒頭ハイライトの選定\"]\n    s_pre_render_edit{{\"レンダー前の手修正確認<br/>（人が承認）\"}}\n    s_render[\"必須ゲート・レンダリング・回収\"]\n    s_upload[\"限定公開アップロード・後続設定\"]\n    s_edit_review[\"手直しの分析と改修案の提示\"]\n  end\n  subgraph g_none[\"人の作業\"]\n    s_scenario_memo[/\"伝えたいことの下書き（運営者）\"/]\n    s_publish[/\"公開設定\"/]\n    s_thumbnail_test[/\"サムネイルテストの記録\"/]\n  end\n  s_promise -.-> s_scenario_memo\n  s_promise --> s_scenario_draft\n  s_scenario_memo -.-> s_scenario_draft\n  s_scenario_draft --> s_scenario_format\n  s_scenario_format --> s_scenario_check\n  s_scenario_check --> s_sim_recommendation_check\n  s_sim_recommendation_check --> s_content\n  s_content --> s_affiliate_check\n  s_affiliate_check --> s_scenario_final\n  s_scenario_final --> s_thumbnail_images\n  s_thumbnail_images --> s_thumbnail_select\n  s_thumbnail_select --> s_dialogue\n  s_dialogue --> s_visual_config\n  s_visual_config --> s_visual_build\n  s_visual_build --> s_visual_cue_review\n  s_visual_cue_review --> s_visual_prepare\n  s_visual_prepare --> s_visual_review\n  s_visual_review --> s_visual_match\n  s_visual_match --> s_audio\n  s_audio --> s_sfx\n  s_sfx -.-> s_paperclip\n  s_paperclip -.-> s_scenario_adjust\n  s_scenario_adjust --> s_bgm\n  s_bgm --> s_highlight\n  s_highlight --> s_pre_render_edit\n  s_pre_render_edit --> s_render\n  s_render --> s_upload\n  s_upload -.-> s_edit_review\n  s_upload --> s_publish\n  s_publish -.-> s_thumbnail_test"
     },
     "videoShortFlow": {
       "source": "workflows/video-short.yaml",
-      "mermaid": "flowchart TD\n  subgraph g_claude_code[\"Claude Code\"]\n    s_scenario_draft[\"長尺からショート台本を作成\"]\n    s_scenario_polish[\"台本の言い回しチェック（Gemini）\"]\n    s_content[\"ショートのタイトル・説明欄\"]\n    s_content_polish[\"タイトル・説明欄のチェック（Gemini）\"]\n    s_scenario_final{{\"ショート台本・周辺成果物の確定<br/>（人が承認）\"}}\n    s_edit_review[\"手直しの分析と改修案の提示\"]\n  end\n  subgraph g_antigravity[\"Antigravity\"]\n    s_dialogue[\"セリフ抽出・改行修正・検証\"]\n    s_visual_config[\"日付・テーマ設定\"]\n    s_slides[\"スライドHTMLの生成\"]\n    s_slide_sync[\"スライドID同期\"]\n    s_slide_capture[\"スライドキャプチャ\"]\n    s_visual_review[\"スライド視覚評価\"]\n    s_visual_fix[\"必須指摘を修正・再キャプチャ\"]\n    s_visual_transfer[\"スライド受け渡し\"]\n    s_audio[\"音声・尺・シナリオの生成\"]\n    s_sfx[\"効果音の選定\"]\n    s_scenario_adjust[\"シナリオ詳細調整\"]\n    s_pre_render_edit{{\"レンダー前の手修正確認<br/>（人が承認）\"}}\n    s_render[\"検証・レンダリング・回収\"]\n    s_upload[\"限定公開アップロード\"]\n  end\n  subgraph g_none[\"人の作業\"]\n    s_publish[/\"公開設定\"/]\n  end\n  s_scenario_draft -.-> s_scenario_polish\n  s_scenario_polish -.-> s_content\n  s_content -.-> s_content_polish\n  s_content_polish -.-> s_scenario_final\n  s_scenario_final --> s_dialogue\n  s_dialogue --> s_visual_config\n  s_visual_config --> s_slides\n  s_slides --> s_slide_sync\n  s_slide_sync --> s_slide_capture\n  s_slide_capture --> s_visual_review\n  s_visual_review --> s_visual_fix\n  s_visual_fix --> s_visual_transfer\n  s_visual_transfer --> s_audio\n  s_audio --> s_sfx\n  s_sfx --> s_scenario_adjust\n  s_scenario_adjust --> s_pre_render_edit\n  s_pre_render_edit --> s_render\n  s_render --> s_upload\n  s_upload -.-> s_edit_review\n  s_upload --> s_publish"
+      "mermaid": "flowchart TD\n  subgraph g_claude_code[\"Claude Code\"]\n    s_scenario_draft[\"長尺からショート台本を作成\"]\n    s_content[\"ショートのタイトル・説明欄\"]\n    s_scenario_final{{\"ショート台本・周辺成果物の確定<br/>（人が承認）\"}}\n    s_dialogue[\"セリフ抽出・改行修正・検証\"]\n    s_visual_config[\"日付・テーマ設定\"]\n    s_slides[\"スライドHTMLの生成\"]\n    s_slide_sync[\"スライドID同期\"]\n    s_slide_capture[\"スライドキャプチャ\"]\n    s_visual_review[\"スライド視覚評価\"]\n    s_visual_fix[\"必須指摘を修正・再キャプチャ\"]\n    s_visual_transfer[\"スライド受け渡し\"]\n    s_audio[\"音声・尺・シナリオの生成\"]\n    s_sfx[\"効果音の選定\"]\n    s_scenario_adjust[\"シナリオ詳細調整\"]\n    s_pre_render_edit{{\"レンダー前の手修正確認<br/>（人が承認）\"}}\n    s_render[\"検証・レンダリング・回収\"]\n    s_upload[\"限定公開アップロード\"]\n    s_edit_review[\"手直しの分析と改修案の提示\"]\n  end\n  subgraph g_none[\"人の作業\"]\n    s_publish[/\"公開設定\"/]\n  end\n  s_scenario_draft --> s_content\n  s_content --> s_scenario_final\n  s_scenario_final --> s_dialogue\n  s_dialogue --> s_visual_config\n  s_visual_config --> s_slides\n  s_slides --> s_slide_sync\n  s_slide_sync --> s_slide_capture\n  s_slide_capture --> s_visual_review\n  s_visual_review --> s_visual_fix\n  s_visual_fix --> s_visual_transfer\n  s_visual_transfer --> s_audio\n  s_audio --> s_sfx\n  s_sfx --> s_scenario_adjust\n  s_scenario_adjust --> s_pre_render_edit\n  s_pre_render_edit --> s_render\n  s_render --> s_upload\n  s_upload -.-> s_edit_review\n  s_upload --> s_publish"
     }
   }
 }
